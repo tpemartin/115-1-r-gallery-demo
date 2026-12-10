@@ -1,6 +1,70 @@
 const PRACTICE_REPOSITORY_FILE =
   'https://api.github.com/repos/tpemartin/115-1-r-gallery-demo/contents/data/class-practice.json';
 const PRACTICE_SYNC_HANDLER = 'syncPracticeGallery';
+const MODERATION_TAB = 'Gallery moderation';
+const MODERATION_EDIT_HANDLER = 'onPracticeVisibilityEdit';
+
+/** Run once as the form owner to add the teacher's visibility controls. */
+function installPracticeGalleryModeration() {
+  const form = getPracticeForm();
+  const properties = PropertiesService.getScriptProperties();
+  let sheetId = form.getDestinationId() || properties.getProperty('PRACTICE_MODERATION_SHEET_ID');
+  if (!sheetId) {
+    sheetId = SpreadsheetApp.create('115-1 Gallery Practice — Teacher Controls').getId();
+    properties.setProperty('PRACTICE_MODERATION_SHEET_ID', sheetId);
+  }
+  if (!form.getDestinationId()) {
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, sheetId);
+  }
+  const workbook = SpreadsheetApp.openById(sheetId);
+  let sheet = workbook.getSheetByName(MODERATION_TAB);
+  if (!sheet) {
+    sheet = workbook.insertSheet(MODERATION_TAB);
+    sheet.getRange('A1:C1').setValues([['Public card ID', 'Project title', 'Show publicly']])
+      .setFontWeight('bold');
+    sheet.getRange('C1').setNote('Uncheck to remove a card from the gallery. Check to show it again.');
+    sheet.setFrozenRows(1);
+    sheet.setColumnWidth(2, 360);
+    sheet.setColumnWidth(3, 140);
+    sheet.hideColumns(1);
+  }
+  properties.setProperty('PRACTICE_MODERATION_SHEET_ID', sheetId);
+  const hasTrigger = ScriptApp.getProjectTriggers().some(trigger =>
+    trigger.getHandlerFunction() === MODERATION_EDIT_HANDLER
+    && trigger.getTriggerSourceId() === sheetId);
+  if (!hasTrigger) {
+    ScriptApp.newTrigger(MODERATION_EDIT_HANDLER).forSpreadsheet(workbook).onEdit().create();
+  }
+  syncPracticeGallery();
+  console.log(workbook.getUrl() + '#gid=' + sheet.getSheetId());
+}
+
+function onPracticeVisibilityEdit(event) {
+  const range = event.range;
+  if (range.getSheet().getName() === MODERATION_TAB
+      && range.getLastRow() > 1 && range.getColumn() <= 3 && range.getLastColumn() >= 3) {
+    syncPracticeGallery();
+  }
+}
+
+function visiblePracticeCards(cards) {
+  const sheetId = PropertiesService.getScriptProperties().getProperty('PRACTICE_MODERATION_SHEET_ID');
+  if (!sheetId) return cards;
+  const sheet = SpreadsheetApp.openById(sheetId).getSheetByName(MODERATION_TAB);
+  if (!sheet) throw new Error('Gallery moderation tab is missing');
+  const lastRow = sheet.getLastRow();
+  const rows = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, 3).getValues() : [];
+  const controls = new Map(rows.filter(row => row[0]).map(row => [row[0], row[2] === true]));
+  const newCards = cards.filter(card => !controls.has(card.id));
+  if (newCards.length) {
+    const firstRow = lastRow + 1;
+    sheet.getRange(firstRow, 1, newCards.length, 1).setValues(newCards.map(card => [card.id]));
+    sheet.getRange(firstRow, 2, newCards.length, 1).setRichTextValues(newCards.map(card =>
+      [SpreadsheetApp.newRichTextValue().setText(card.title).build()]));
+    sheet.getRange(firstRow, 3, newCards.length, 1).insertCheckboxes().check();
+  }
+  return cards.filter(card => controls.get(card.id) !== false);
+}
 
 /** Run once from the editor after setting PRACTICE_FORM_ID and GITHUB_TOKEN. */
 function installPracticeGallerySync() {
@@ -30,7 +94,7 @@ function syncPracticeGallery() {
   const lock = LockService.getScriptLock();
   lock.waitLock(25000);
   try {
-    const cards = getPracticeForm().getResponses().map(toPracticeCard).filter(Boolean);
+    const cards = visiblePracticeCards(getPracticeForm().getResponses().map(toPracticeCard).filter(Boolean));
     const headers = {
       Authorization: 'Bearer ' + token,
       Accept: 'application/vnd.github+json',
