@@ -3,7 +3,8 @@
 export const groups = ['A', 'B', 'C', 'D', 'E'];
 export const classPractice = {
   enabled: import.meta.env.VITE_CLASS_PRACTICE === '1',
-  endpoint: import.meta.env.VITE_CLASS_PRACTICE_ENDPOINT || '',
+  endpoint: import.meta.env.VITE_CLASS_PRACTICE_ENDPOINT
+    || 'https://raw.githubusercontent.com/tpemartin/115-1-r-gallery-demo/main/data/class-practice.json',
   formUrl: import.meta.env.VITE_CLASS_PRACTICE_FORM_URL || '',
 };
 export const groupEndpoints = {

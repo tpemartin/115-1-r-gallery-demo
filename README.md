@@ -12,7 +12,7 @@ npm run build
 
 Select A–E or open `?group=A` through `?group=E` to link to a specific group.
 
-For the design preview, open `?group=A&demo=1` to see six fictional example cards. Select a card to open its independent reading view; use Previous/Next or Back to gallery to navigate. Demo data is never shown without the explicit `demo=1` parameter.
+For a local preview of the whole-class practice gallery, open `?practice=1`. Cards come from the public submission feed. Select a card to open its project page.
 
 ## Whole-class practice gallery
 
