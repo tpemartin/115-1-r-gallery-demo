@@ -1,5 +1,5 @@
 const PRACTICE_REPOSITORY_FILE =
-  'https://api.github.com/repos/tpemartin/studentwork-gallery/contents/data/class-practice.json';
+  'https://api.github.com/repos/tpemartin/115-1-r-gallery-demo/contents/data/class-practice.json';
 const PRACTICE_SYNC_HANDLER = 'syncPracticeGallery';
 
 /** Run once from the editor after setting PRACTICE_FORM_ID and GITHUB_TOKEN. */

@@ -7,7 +7,7 @@ import ArrowBackRounded from '@mui/icons-material/ArrowBackRounded';
 import ChevronRightRounded from '@mui/icons-material/ChevronRightRounded';
 import ChevronLeftRounded from '@mui/icons-material/ChevronLeftRounded';
 import { classPractice, course, groupEndpoints, groups } from './config.js';
-import { demoProjects } from './demo.js';
+import { demoProjects, testCardCopy } from './demo.js';
 
 function selectedGroup() {
   const value = new URLSearchParams(location.search).get('group')?.toUpperCase();
@@ -39,6 +39,7 @@ function normalizeProjects(value) {
     summary: String(item.summary ?? '').trim(),
     videoId: youtubeId(item.videoUrl),
     folderUrl: projectFolder(item.folderUrl),
+    ...testCardCopy.get(item.id),
   })).filter(project => project.title);
 }
 
@@ -150,12 +151,12 @@ export default function App() {
       {!projectId&&<Container maxWidth="lg" sx={{ py: { xs: 4, md: 5.5 } }}>
         <Typography variant="overline" color="#b5e1d7" fontWeight={700}>Student showcase</Typography>
         <Typography component="h1" variant="h3" sx={{ fontSize: { xs: '2.25rem', md: '3.3rem' }, mt: 1, mb: 1.75 }}>{practice ? 'Practice Project Gallery' : 'Final Project Gallery'}</Typography>
-        <Typography maxWidth={650} sx={{ color: '#d0e7e3', lineHeight: 1.8 }}>{practice ? '全班共用的繳交練習。送出練習作品後，可在這裡查看生成的作品卡。' : '探索同學的期末專題，觀看研究介紹，並進一步查閱完整的資料分析成果。'}</Typography>
-        {practice && classPractice.formUrl && <Button variant="contained" href={classPractice.formUrl} target="_blank" rel="noopener noreferrer" sx={{ mt: 2, bgcolor: '#fff', color: '#153e41', '&:hover': { bgcolor: '#d0e7e3' } }}>開啟練習表單</Button>}
+        <Typography maxWidth={650} sx={{ color: '#d0e7e3', lineHeight: 1.8 }}>{practice ? 'Submit a practice project to see its card appear in the class gallery.' : 'Explore final projects, watch project introductions, and view the analysis files.'}</Typography>
+        {practice && classPractice.formUrl && <Button variant="contained" href={classPractice.formUrl} target="_blank" rel="noopener noreferrer" sx={{ mt: 2, bgcolor: '#fff', color: '#153e41', '&:hover': { bgcolor: '#d0e7e3' } }}>Open practice form</Button>}
       </Container>}
     </Box>
     <Container component="main" maxWidth="lg" sx={{ py: 4 }}>
-      {demo&&<Alert severity="info" sx={{mb:3}}>Design preview · 示範作品皆為虛構，未連接學生繳交資料。點選任一作品卡片進入閱讀模式。</Alert>}
+      {demo&&<Alert severity="info" sx={{mb:3}}>Design preview. Select a sample card to open its project page.</Alert>}
       {projectId&&detailIndex>=0?<ProjectDetail project={projects[detailIndex]} number={detailIndex+1} total={projects.length} onBack={()=>selectProject(null)} onPrevious={()=>selectProject(projects[detailIndex-1])} onNext={()=>selectProject(projects[detailIndex+1])} demo={Boolean(projects[detailIndex].visual)}/>:<>
       {projectId&&status==='ready'&&<Alert severity="warning" sx={{mb:3}} action={<Button onClick={()=>selectProject(null)}>Back to gallery</Button>}>Project not found.</Alert>}
       <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 }, mb: 4 }}>
@@ -165,17 +166,17 @@ export default function App() {
         </Stack>
       </Paper>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={2.5} gap={2}>
-        <Box><Typography component="h2" variant="h5">{practice ? '全班練習作品' : `Group ${group}`}</Typography><Typography color="text.secondary">{status === 'ready' ? `${matching.length} of ${projects.length} projects` : 'Project showcase'}</Typography></Box>
+        <Box><Typography component="h2" variant="h5">{practice ? 'Class practice projects' : `Group ${group}`}</Typography><Typography color="text.secondary">{status === 'ready' ? `${matching.length} of ${projects.length} projects` : 'Project showcase'}</Typography></Box>
         <Button disabled={!endpoint} startIcon={<RefreshRounded/>} onClick={() => setRefresh(n => n + 1)}>Refresh</Button>
       </Stack>
-      {status === 'unconfigured' && <Alert severity="info">{practice ? '以下為版面範例。全班練習表單串接後，這裡會顯示同學的練習作品。' : `Group ${group} 尚未連接繳交資料。`}</Alert>}
+      {status === 'unconfigured' && <Alert severity="info">{practice ? 'Sample projects are shown while the practice form is being connected.' : `Group ${group} is not connected to a submission form yet.`}</Alert>}
       {status === 'loading' && <Alert severity="info">Loading projects…</Alert>}
-      {status === 'error' && <Alert severity="warning" action={<Button onClick={() => setRefresh(n => n + 1)}>Retry</Button>}>無法取得最新作品，請稍後重試。{lastUpdated ? ' 下方保留上次成功取得的作品。' : ''}</Alert>}
-      {status === 'ready' && !matching.length && <Paper variant="outlined" sx={{ p: 5, textAlign: 'center' }}><Typography variant="h6">{projects.length ? 'No matching projects' : 'No projects submitted yet'}</Typography><Typography color="text.secondary" mt={1}>{projects.length ? 'Try a different keyword.' : '作品送出後，展示頁會自動更新。'}</Typography></Paper>}
+      {status === 'error' && <Alert severity="warning" action={<Button onClick={() => setRefresh(n => n + 1)}>Retry</Button>}>Could not load the latest projects. Please try again.{lastUpdated ? ' Showing the last successfully loaded projects.' : ''}</Alert>}
+      {status === 'ready' && !matching.length && <Paper variant="outlined" sx={{ p: 5, textAlign: 'center' }}><Typography variant="h6">{projects.length ? 'No matching projects' : 'No projects submitted yet'}</Typography><Typography color="text.secondary" mt={1}>{projects.length ? 'Try a different keyword.' : 'Submitted projects will appear here automatically.'}</Typography></Paper>}
       <Grid container spacing={3} sx={{ mt: 0.5 }}>{matching.map(({project,index}) => <Grid item key={project.id} xs={12} sm={6} lg={4}><ProjectCard project={project} number={index+1} onOpen={selectProject}/></Grid>)}</Grid>
-      {lastUpdated && <Typography variant="body2" color="text.secondary" mt={3}>Last updated: {lastUpdated.toLocaleTimeString()} · Refreshes every minute</Typography>}
+      {lastUpdated && <Typography variant="body2" color="text.secondary" mt={3}>Last updated: {lastUpdated.toLocaleTimeString('en-US')} · Refreshes every minute</Typography>}
       </>}
     </Container>
-    <Box component="footer" sx={{ borderTop: '1px solid #dae3e3', py: 3, mt: 4 }}><Container maxWidth="lg"><Typography color="text.secondary">{course.term} · {course.chineseName}</Typography></Container></Box>
+    <Box component="footer" sx={{ borderTop: '1px solid #dae3e3', py: 3, mt: 4 }}><Container maxWidth="lg"><Typography color="text.secondary">{course.term} · {course.name}</Typography></Container></Box>
   </>;
 }

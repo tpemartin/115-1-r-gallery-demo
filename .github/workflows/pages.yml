@@ -28,7 +28,7 @@ jobs:
       - run: npm run build
         env:
           VITE_CLASS_PRACTICE: '1'
-          VITE_CLASS_PRACTICE_ENDPOINT: https://raw.githubusercontent.com/tpemartin/studentwork-gallery/main/data/class-practice.json
+          VITE_CLASS_PRACTICE_ENDPOINT: https://raw.githubusercontent.com/tpemartin/115-1-r-gallery-demo/main/data/class-practice.json
           VITE_CLASS_PRACTICE_FORM_URL: ${{ vars.VITE_CLASS_PRACTICE_FORM_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:

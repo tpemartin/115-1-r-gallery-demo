@@ -10,4 +10,4 @@ export const groupEndpoints = {
   A: '', B: '', C: '', D: '', E: '',
 };
 
-export const course = { term: '115-1', name: 'Programming for Data Science', chineseName: '資料科學程式設計' };
+export const course = { term: '115-1', name: 'Programming for Data Science' };

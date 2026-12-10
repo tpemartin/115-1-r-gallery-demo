@@ -17,13 +17,13 @@ For the design preview, open `?group=A&demo=1` to see six fictional example card
 ## Whole-class practice gallery
 
 GitHub Pages reads the public snapshot at
-[`data/class-practice.json`](https://raw.githubusercontent.com/tpemartin/studentwork-gallery/main/data/class-practice.json).
+[`data/class-practice.json`](https://raw.githubusercontent.com/tpemartin/115-1-r-gallery-demo/main/data/class-practice.json).
 Updates only to that file do not trigger a Pages rebuild. An open gallery checks
 the raw URL once a minute. GitHub may briefly cache the raw response.
 
 In the school-account Apps Script project, install `apps-script/ClassPractice.gs`
 and set the script properties `PRACTICE_FORM_ID` and `GITHUB_TOKEN`. Use a
-fine-grained GitHub token restricted to `studentwork-gallery` with **Contents:
+fine-grained GitHub token restricted to `115-1-r-gallery-demo` with **Contents:
 Read and write**, then run `installPracticeGallerySync` once from the editor.
 This creates a form-submit trigger and a five-minute reconciliation trigger.
 The token belongs in Script Properties, never in the repository, form, or chat.
