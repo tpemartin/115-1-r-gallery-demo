@@ -1,29 +1,88 @@
-/**
- * Deploy as a web app with access for anyone and execution as the owner.
- * Set PRACTICE_FORM_ID in Script Properties to the dedicated practice form ID.
- */
-function doGet() {
-  const formId = PropertiesService.getScriptProperties().getProperty('PRACTICE_FORM_ID');
-  if (!formId) throw new Error('The class practice form has not been configured.');
+const PRACTICE_REPOSITORY_FILE =
+  'https://api.github.com/repos/tpemartin/studentwork-gallery/contents/data/class-practice.json';
+const PRACTICE_SYNC_HANDLER = 'syncPracticeGallery';
 
-  const cards = FormApp.openById(formId).getResponses()
-    .map(toPracticeCard)
-    .filter(Boolean);
+/** Run once from the editor after setting PRACTICE_FORM_ID and GITHUB_TOKEN. */
+function installPracticeGallerySync() {
+  syncPracticeGallery();
 
-  return ContentService.createTextOutput(JSON.stringify(cards))
-    .setMimeType(ContentService.MimeType.JSON);
+  const form = getPracticeForm();
+  for (const trigger of ScriptApp.getProjectTriggers()) {
+    if (trigger.getHandlerFunction() === PRACTICE_SYNC_HANDLER) {
+      ScriptApp.deleteTrigger(trigger);
+    }
+  }
+  ScriptApp.newTrigger(PRACTICE_SYNC_HANDLER).forForm(form).onFormSubmit().create();
+  // Reconcile edits, deleted responses and any failed submission-triggered sync.
+  ScriptApp.newTrigger(PRACTICE_SYNC_HANDLER).timeBased().everyMinutes(5).create();
+}
+
+function getPracticeForm() {
+  const id = PropertiesService.getScriptProperties().getProperty('PRACTICE_FORM_ID');
+  if (!id) throw new Error('Missing script property: PRACTICE_FORM_ID');
+  return FormApp.openById(id);
+}
+
+function syncPracticeGallery() {
+  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) throw new Error('Missing script property: GITHUB_TOKEN');
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const cards = getPracticeForm().getResponses().map(toPracticeCard).filter(Boolean);
+    const headers = {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+    const next = JSON.stringify(cards, null, 2) + '\n';
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const current = UrlFetchApp.fetch(PRACTICE_REPOSITORY_FILE + '?ref=main', {
+        headers, muteHttpExceptions: true,
+      });
+      if (current.getResponseCode() !== 200) {
+        throw new Error('GitHub file read returned HTTP ' + current.getResponseCode());
+      }
+      const file = JSON.parse(current.getContentText());
+      const existing = Utilities.newBlob(Utilities.base64Decode(file.content.replace(/\s/g, '')))
+        .getDataAsString('UTF-8');
+      if (JSON.stringify(JSON.parse(existing)) === JSON.stringify(cards)) return;
+
+      const result = UrlFetchApp.fetch(PRACTICE_REPOSITORY_FILE, {
+        method: 'put',
+        headers,
+        contentType: 'application/json',
+        payload: JSON.stringify({
+          branch: 'main',
+          message: 'Update public class practice gallery data',
+          content: Utilities.base64Encode(next, Utilities.Charset.UTF_8),
+          sha: file.sha,
+        }),
+        muteHttpExceptions: true,
+      });
+      if (result.getResponseCode() === 200) return;
+      if (result.getResponseCode() !== 409) {
+        throw new Error('GitHub file update returned HTTP ' + result.getResponseCode());
+      }
+    }
+    throw new Error('GitHub file changed during sync. The reconciliation trigger will retry.');
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function toPracticeCard(response) {
   const answers = Object.fromEntries(response.getItemResponses().map(answer => [
     answer.getItem().getTitle(), answer.getResponse(),
   ]));
-  if (!(answers['Public practice gallery consent'] || []).includes('I agree.')) return null;
+  const consent = answers['Public practice gallery consent'];
+  if (!Array.isArray(consent) || !consent.includes('I agree.')) return null;
 
   const title = String(answers.Title || '').trim();
   const summary = String(answers.Summary || '').trim();
   const video = /^https:\/\/youtu\.be\/([\w-]{11})(?:[?#].*)?$/i.exec(String(answers['Video link'] || '').trim());
-  const folder = /^https:\/\/drive\.google\.com\/drive\/folders\/([\w-]+)(?:[/?#].*)?$/i.exec(
+  const folder = /^https:\/\/drive\.google\.com\/drive\/folders\/([\w-]+)(?:\?resourcekey=([\w-]+))?(?:[/?&#].*)?$/i.exec(
     String(answers['Project folder Google Drive shared link'] || '').trim()
   );
   if (!title || !summary || !video || !folder) return null;
@@ -35,6 +94,7 @@ function toPracticeCard(response) {
     title: title.slice(0, 160),
     summary: summary.slice(0, 2000),
     videoUrl: 'https://youtu.be/' + video[1],
-    folderUrl: 'https://drive.google.com/drive/folders/' + folder[1],
+    folderUrl: 'https://drive.google.com/drive/folders/' + folder[1]
+      + (folder[2] ? '?resourcekey=' + folder[2] : ''),
   };
 }

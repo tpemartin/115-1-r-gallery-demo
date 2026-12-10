@@ -2,6 +2,8 @@ name: Publish practice gallery
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'data/class-practice.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,7 +28,7 @@ jobs:
       - run: npm run build
         env:
           VITE_CLASS_PRACTICE: '1'
-          VITE_CLASS_PRACTICE_ENDPOINT: ${{ vars.VITE_CLASS_PRACTICE_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxuuCSqdizNLCqs6I4zBn7DiqyQQzUCX1_TUZlQw4L_EUsz0f_-Kuz4Zpl4-gU_a45HJQ/exec' }}
+          VITE_CLASS_PRACTICE_ENDPOINT: https://raw.githubusercontent.com/tpemartin/studentwork-gallery/main/data/class-practice.json
           VITE_CLASS_PRACTICE_FORM_URL: ${{ vars.VITE_CLASS_PRACTICE_FORM_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:

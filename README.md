@@ -14,7 +14,23 @@ Select A–E or open `?group=A` through `?group=E` to link to a specific group.
 
 For the design preview, open `?group=A&demo=1` to see six fictional example cards. Select a card to open its independent reading view; use Previous/Next or Back to gallery to navigate. Demo data is never shown without the explicit `demo=1` parameter.
 
-## Data flow (planned)
+## Whole-class practice gallery
+
+GitHub Pages reads the public snapshot at
+[`data/class-practice.json`](https://raw.githubusercontent.com/tpemartin/studentwork-gallery/main/data/class-practice.json).
+Updates only to that file do not trigger a Pages rebuild. An open gallery checks
+the raw URL once a minute. GitHub may briefly cache the raw response.
+
+In the school-account Apps Script project, install `apps-script/ClassPractice.gs`
+and set the script properties `PRACTICE_FORM_ID` and `GITHUB_TOKEN`. Use a
+fine-grained GitHub token restricted to `studentwork-gallery` with **Contents:
+Read and write**, then run `installPracticeGallerySync` once from the editor.
+This creates a form-submit trigger and a five-minute reconciliation trigger.
+The token belongs in Script Properties, never in the repository, form, or chat.
+Only the consented card fields are written to GitHub. Earlier versions of those
+fields can remain in public Git history after a response is edited or removed.
+
+## Grouped gallery (planned)
 
 Each group receives a separate Google Form copied from the agreed submission template. The form's full responses and AI chat links remain teacher-only. An Apps Script read-only public endpoint supplies the corresponding gallery's public fields. Configure these in `src/config.js` after deploying the endpoints. The gallery refreshes on page load, manual refresh and once per minute while open.
 
