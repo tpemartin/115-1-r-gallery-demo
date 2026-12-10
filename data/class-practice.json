@@ -1,16 +1,16 @@
 [
   {
-    "id": "CbVOY9g1T9QZ5vbf6P6wzetDgphNDQSStDaaRtpVMfg",
-    "title": "【系統測試】全班練習作品卡",
-    "summary": "這是教師授權建立的測試回覆，用於驗證從 Google Forms 繳交到展示頁自動生成作品卡的流程。影片及資料夾欄位使用測試用佔位連結。",
-    "videoUrl": "https://youtu.be/testVideo01",
-    "folderUrl": "https://drive.google.com/drive/folders/gallery-practice-test"
-  },
-  {
     "id": "wTRLR0ARc4fnIkPEWD0aAvxAEeK-f36xyW2ZySMyrBI",
     "title": "【系統測試】GitHub JSON 自動同步",
     "summary": "教師授權的系統測試，用來驗證表單送出後，作品卡資料會寫入 GitHub 並出現在展示頁。影片與資料夾欄位使用測試用佔位連結。",
     "videoUrl": "https://youtu.be/testVideo02",
     "folderUrl": "https://drive.google.com/drive/folders/gallery-practice-sync-test"
+  },
+  {
+    "id": "CbVOY9g1T9QZ5vbf6P6wzetDgphNDQSStDaaRtpVMfg",
+    "title": "【系統測試】全班練習作品卡",
+    "summary": "這是教師授權建立的測試回覆，用於驗證從 Google Forms 繳交到展示頁自動生成作品卡的流程。影片及資料夾欄位使用測試用佔位連結。",
+    "videoUrl": "https://youtu.be/W2p4HD9NInE",
+    "folderUrl": "https://drive.google.com/drive/folders/gallery-practice-test"
   }
 ]
