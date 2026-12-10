@@ -19,7 +19,7 @@ For the design preview, open `?group=A&demo=1` to see six fictional example card
 GitHub Pages reads the public snapshot at
 [`data/class-practice.json`](https://raw.githubusercontent.com/tpemartin/115-1-r-gallery-demo/main/data/class-practice.json).
 Updates only to that file do not trigger a Pages rebuild. An open gallery checks
-the raw URL once a minute. GitHub may briefly cache the raw response.
+the raw URL every five minutes. GitHub may briefly cache the raw response.
 
 In the school-account Apps Script project, install `apps-script/ClassPractice.gs`
 and set the script properties `PRACTICE_FORM_ID` and `GITHUB_TOKEN`. Use a

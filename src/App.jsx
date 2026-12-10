@@ -9,6 +9,8 @@ import ChevronLeftRounded from '@mui/icons-material/ChevronLeftRounded';
 import { classPractice, course, groupEndpoints, groups } from './config.js';
 import { demoProjects, testCardCopy } from './demo.js';
 
+const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+
 function selectedGroup() {
   const value = new URLSearchParams(location.search).get('group')?.toUpperCase();
   return groups.includes(value) ? value : 'A';
@@ -94,7 +96,6 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [projects, setProjects] = useState([]);
   const [status, setStatus] = useState('loading');
-  const [lastUpdated, setLastUpdated] = useState(null);
   const [refresh, setRefresh] = useState(0);
   const [projectId, setProjectId] = useState(()=>new URLSearchParams(location.search).get('project'));
   const params = new URLSearchParams(location.search);
@@ -105,7 +106,7 @@ export default function App() {
   useEffect(() => {
     const controller = new AbortController();
     let inFlight = false;
-    setProjects([]); setLastUpdated(null); setQuery('');
+    setProjects([]); setQuery('');
     if (demo) { setProjects(group==='A'?demoProjects:[]); setStatus('ready'); return; }
     if (!endpoint) {
       if (practice) setProjects(demoProjects);
@@ -122,13 +123,13 @@ export default function App() {
         const response = await fetch(url, { signal: controller.signal, cache: 'no-store' });
         if (!response.ok) throw new Error('Unable to load projects');
         const data = normalizeProjects(await response.json());
-        if (!controller.signal.aborted) { setProjects(data); setLastUpdated(new Date()); setStatus('ready'); }
+        if (!controller.signal.aborted) { setProjects(data); setStatus('ready'); }
       } catch (error) {
         if (!controller.signal.aborted) setStatus('error');
       } finally { inFlight = false; }
     }
     load();
-    const timer = setInterval(load, 60000);
+    const timer = setInterval(load, REFRESH_INTERVAL_MS);
     return () => { controller.abort(); clearInterval(timer); };
   }, [endpoint, group, refresh, demo, practice]);
 
@@ -171,10 +172,9 @@ export default function App() {
       </Stack>
       {status === 'unconfigured' && <Alert severity="info">{practice ? 'Sample projects are shown while the practice form is being connected.' : `Group ${group} is not connected to a submission form yet.`}</Alert>}
       {status === 'loading' && <Alert severity="info">Loading projects…</Alert>}
-      {status === 'error' && <Alert severity="warning" action={<Button onClick={() => setRefresh(n => n + 1)}>Retry</Button>}>Could not load the latest projects. Please try again.{lastUpdated ? ' Showing the last successfully loaded projects.' : ''}</Alert>}
+      {status === 'error' && <Alert severity="warning" action={<Button onClick={() => setRefresh(n => n + 1)}>Retry</Button>}>Could not load the latest projects. Please try again.{projects.length > 0 ? ' Showing the last successfully loaded projects.' : ''}</Alert>}
       {status === 'ready' && !matching.length && <Paper variant="outlined" sx={{ p: 5, textAlign: 'center' }}><Typography variant="h6">{projects.length ? 'No matching projects' : 'No projects submitted yet'}</Typography><Typography color="text.secondary" mt={1}>{projects.length ? 'Try a different keyword.' : 'Submitted projects will appear here automatically.'}</Typography></Paper>}
       <Grid container spacing={3} sx={{ mt: 0.5 }}>{matching.map(({project,index}) => <Grid item key={project.id} xs={12} sm={6} lg={4}><ProjectCard project={project} number={index+1} onOpen={selectProject}/></Grid>)}</Grid>
-      {lastUpdated && <Typography variant="body2" color="text.secondary" mt={3}>Last updated: {lastUpdated.toLocaleTimeString('en-US')} · Refreshes every minute</Typography>}
       </>}
     </Container>
     <Box component="footer" sx={{ borderTop: '1px solid #dae3e3', py: 3, mt: 4 }}><Container maxWidth="lg"><Typography color="text.secondary">{course.term} · {course.name}</Typography></Container></Box>
