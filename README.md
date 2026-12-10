@@ -12,6 +12,8 @@ npm run build
 
 Select A–E or open `?group=A` through `?group=E` to link to a specific group.
 
+For the design preview, open `?group=A&demo=1` to see six fictional example cards. Select a card to open its independent reading view; use Previous/Next or Back to gallery to navigate. Demo data is never shown without the explicit `demo=1` parameter.
+
 ## Data flow (planned)
 
 Each group receives a separate Google Form copied from the agreed submission template. The form's full responses and AI chat links remain teacher-only. An Apps Script read-only public endpoint supplies the corresponding gallery's public fields. Configure these in `src/config.js` after deploying the endpoints. The gallery refreshes on page load, manual refresh and once per minute while open.
