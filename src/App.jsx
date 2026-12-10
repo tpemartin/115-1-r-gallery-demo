@@ -7,7 +7,7 @@ import ArrowBackRounded from '@mui/icons-material/ArrowBackRounded';
 import ChevronRightRounded from '@mui/icons-material/ChevronRightRounded';
 import ChevronLeftRounded from '@mui/icons-material/ChevronLeftRounded';
 import { classPractice, course, groupEndpoints, groups } from './config.js';
-import { demoProjects, testCardCopy } from './demo.js';
+import { demoProjects } from './demo.js';
 
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -41,7 +41,6 @@ function normalizeProjects(value) {
     summary: String(item.summary ?? '').trim(),
     videoId: youtubeId(item.videoUrl),
     folderUrl: projectFolder(item.folderUrl),
-    ...testCardCopy.get(item.id),
   })).filter(project => project.title);
 }
 
