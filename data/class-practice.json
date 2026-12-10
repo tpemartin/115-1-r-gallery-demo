@@ -1,8 +1,8 @@
 [
   {
     "id": "CbVOY9g1T9QZ5vbf6P6wzetDgphNDQSStDaaRtpVMfg",
-    "title": "【系統測試】全班練習作品卡",
-    "summary": "這是教師授權建立的測試回覆，用於驗證從 Google Forms 繳交到展示頁自動生成作品卡的流程。影片及資料夾欄位使用測試用佔位連結。",
+    "title": "[System Test] Class Practice Project Card",
+    "summary": "This instructor-authorized test response verifies that a Google Forms submission automatically generates a project card in the gallery. The linked video is for testing, and the project folder link is a placeholder.",
     "videoUrl": "https://youtu.be/W2p4HD9NInE",
     "folderUrl": "https://drive.google.com/drive/folders/gallery-practice-test"
   }
