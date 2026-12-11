@@ -175,13 +175,6 @@
     "folderUrl": "https://drive.google.com/drive/folders/1zK-U_GokSoBezucXWjw8t89ItMozKlZz"
   },
   {
-    "id": "w5cUq69zE06DGSpC4k-K2h5_0odetW7sJgD_9-QJ6V8",
-    "title": "無名氏の共鳴：劇場版『チェンソーマン レゼ篇』主題歌視覺與情感體驗設計",
-    "summary": "This project explores innovative approaches to digital engagement and emotional storytelling through interactive audio-visual media, centering on the ending theme \"JANE DOE\" by Kenshi Yonezu and Hikaru Utada for Chainsaw Man – The Movie: Reze Arc. By pairing lyrical imagery with atmospheric visual pacing, the system delivers an evocative and memorable user experience that captures fleeting connection and quiet resilience. Click the video link to see the full audiovisual work in action: http://www.youtube.com/watch?v=sPLqsLsooJY",
-    "videoUrl": "https://youtu.be/sPLqsLsooJY",
-    "folderUrl": "https://drive.google.com/drive/folders/15QyWSS5KjN0T3WnCGNb5oVTCHF2IyOWn"
-  },
-  {
     "id": "MwAVO19a55NY_7sJNAflOnIRbyl5hHJ_yGrZ1TsUqC0",
     "title": "test",
     "summary": "test",
@@ -292,5 +285,19 @@
     "summary": "這個餃子也是特別好吃，特別好吃",
     "videoUrl": "https://youtu.be/2n1GXESbRgo",
     "folderUrl": "https://drive.google.com/drive/folders/1Kp6V6uULyDnQV8jIqpoBOwOq99f9b5qJ"
+  },
+  {
+    "id": "w5cUq69zE06DGSpC4k-K2h5_0odetW7sJgD_9-QJ6V8",
+    "title": "視覺與情感體驗設計",
+    "summary": "This project explores innovative approaches to digital engagement and emotional storytelling through interactive audio-visual media, centering on the ending theme \"JANE DOE\" by Kenshi Yonezu and Hikaru Utada for Chainsaw Man – The Movie: Reze Arc. By pairing lyrical imagery with atmospheric visual pacing, the system delivers an evocative and memorable user experience that captures fleeting connection and quiet resilience. Click the video link to see the full audiovisual work in action: http://www.youtube.com/watch?v=sPLqsLsooJY",
+    "videoUrl": "https://youtu.be/sPLqsLsooJY",
+    "folderUrl": "https://drive.google.com/drive/folders/15QyWSS5KjN0T3WnCGNb5oVTCHF2IyOWn"
+  },
+  {
+    "id": "jJf1tOUMwdR2kwAvRPGMdxDFHGaPdWrL8Ab5rJg7x7o",
+    "title": "test",
+    "summary": "test",
+    "videoUrl": "https://youtu.be/frK1iYRyQJ0",
+    "folderUrl": "https://drive.google.com/drive/folders/1sDFdmEYzVV9uL-8iQMkTNTTf4CK4G9oi"
   }
 ]
