@@ -98,13 +98,6 @@
     "folderUrl": "https://drive.google.com/drive/folders/1fTs7_Po0x0Vlg5jM7WFOYSIgpQhyGP6T"
   },
   {
-    "id": "4i3b0pX6ye1OFX0zIBsJ43Pb0Aya5pC8Z4a5XGmmN1E",
-    "title": "canva using tips",
-    "summary": "如何使用canva做簡報的教學",
-    "videoUrl": "https://youtu.be/VA0n3SQ44gE",
-    "folderUrl": "https://drive.google.com/drive/folders/1Xr6GWFAH5NdqUBnN-pcCsGrEtoLrG9A0"
-  },
-  {
     "id": "lHnAMVvmwiNCFUhh3yoND74Ccrog8rffzcl1-8HeJFE",
     "title": "TEST",
     "summary": "音樂",
@@ -159,13 +152,6 @@
     "summary": "test",
     "videoUrl": "https://youtu.be/V2V9-9VhYJo",
     "folderUrl": "https://drive.google.com/drive/folders/1bDO1ujlq8UOvEgkq4M2hVXXGUqLUjS1i"
-  },
-  {
-    "id": "wvPenkJmmhNByXUAWMQ0OK0hWYZls5UgufFb6D6-r8A",
-    "title": "測試",
-    "summary": "測試",
-    "videoUrl": "https://youtu.be/4CtD7FunVmk",
-    "folderUrl": "https://drive.google.com/drive/folders/1zK-U_GokSoBezucXWjw8t89ItMozKlZz"
   },
   {
     "id": "MwAVO19a55NY_7sJNAflOnIRbyl5hHJ_yGrZ1TsUqC0",
@@ -294,13 +280,6 @@
     "folderUrl": "https://drive.google.com/drive/folders/1x4SBWbEgRJb4FHQbq1oxijyS8A_zJBcz"
   },
   {
-    "id": "G3ARrkTR1k-XZ3BNutmPFBFSqhnaOnmIFn1uG9fAb_4",
-    "title": "TEST",
-    "summary": "太猛了9:12",
-    "videoUrl": "https://youtu.be/2HezhXRtNNQ",
-    "folderUrl": "https://drive.google.com/drive/folders/1YmXuxzpQYmQ60Xbs1UmoagyLFNaUaO1v"
-  },
-  {
     "id": "f6zU_Hs4E8xKpHWOUdb2JCVFTeB5svL_hYQBjT_GJE8",
     "title": "test",
     "summary": "music",
@@ -327,5 +306,33 @@
     "summary": "test",
     "videoUrl": "https://youtu.be/Wb8Tq_HD4E8",
     "folderUrl": "https://drive.google.com/drive/folders/1bQvRpC_4iuHBI1exgpM1b6VvqMeXlK9x"
+  },
+  {
+    "id": "4i3b0pX6ye1OFX0zIBsJ43Pb0Aya5pC8Z4a5XGmmN1E",
+    "title": "canva using tips",
+    "summary": "如何使用canva做簡報的教學",
+    "videoUrl": "https://youtu.be/VA0n3SQ44gE",
+    "folderUrl": "https://drive.google.com/drive/folders/1Xr6GWFAH5NdqUBnN-pcCsGrEtoLrG9A0"
+  },
+  {
+    "id": "G3ARrkTR1k-XZ3BNutmPFBFSqhnaOnmIFn1uG9fAb_4",
+    "title": "TEST",
+    "summary": "太猛了9:07",
+    "videoUrl": "https://youtu.be/ATt4-zd7Myk",
+    "folderUrl": "https://drive.google.com/drive/folders/1YmXuxzpQYmQ60Xbs1UmoagyLFNaUaO1v"
+  },
+  {
+    "id": "wvPenkJmmhNByXUAWMQ0OK0hWYZls5UgufFb6D6-r8A",
+    "title": "測試",
+    "summary": "測試",
+    "videoUrl": "https://youtu.be/YjqYIQAu7C4",
+    "folderUrl": "https://drive.google.com/drive/folders/1zK-U_GokSoBezucXWjw8t89ItMozKlZz"
+  },
+  {
+    "id": "LjMsDxM6Qlht8xo7f96f64ExV5oBkoaZFnQoM5_UVtM",
+    "title": "Waking Up The City",
+    "summary": "音樂",
+    "videoUrl": "https://youtu.be/_5mAuqXM_Pw",
+    "folderUrl": "https://drive.google.com/drive/folders/1-5-G3kY9VYQ6Il0Wzeb7AS0GDPbtl0Ei"
   }
 ]
